@@ -28,9 +28,6 @@ class plante:
     def show(self):
         print(f"{self.name}: {self.height:.1f}cm, {self.age} days old")
 
-    def __str__(self):
-        return f"Current state: {self.name}: {self.height:.1f}cm,{self.age} days old"
-
 
 class flower(plante):
     def __init__(self, name, age, height, color):
@@ -56,7 +53,9 @@ class tree(plante):
 
     def produce_shade(self, height, trunk_diameter):
         print("[asking the oak to produce shade]")
-        print(f"Tree Oak now produces a shade of {self.height} long and {self.trunk_diameter}cm wide.")
+        message = f"Tree Oak now produces a shade of {self.height}"
+        message += f"long and {self.trunk_diameter}cm wide."
+        print(message)
 
     def show(self,):
         super().show()
