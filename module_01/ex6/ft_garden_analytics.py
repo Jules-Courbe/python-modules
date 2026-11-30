@@ -109,6 +109,7 @@ def stats(instance):
     else:
         message = f"Stats: {instance.count_grow} grow, "
         message += f"{instance.count_age} age, {instance.count_show} show"
+        print(message)
 
 
 def main(name_flower: str, name_tree: str, name_vegetable: str):
