@@ -1,48 +1,59 @@
 #!/usr/bin/env python3
 
-class plante:
+class Plant:
 
-    def __init__(self, name, height, age):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
         self.height = height
         self.age = age
+        self.count_age = 0
+        self.count_show = 0
+        self.count_grow = 0
+        self.count_shade = 0
 
     @staticmethod
-    def check_age(age):
+    def check_age(age: int) -> None:
         if (age >= 365):
             print(f"Is {age} days more than a year? -> True")
         else:
             print(f"Is {age} days more than a year? -> False")
 
-    def show(self):
+    def show(self) -> None:
         print(f"{self.name}: {self.height:.1f}cm, {self.age} days old")
 
+    def stats(instance: Plant, shade: int) -> None:
+        print(f"[statistics for {instance.name}]")
+        if shade == 1:
+            message = f"Stats: {instance.count_grow} grow,"
+            message += f" {instance.count_age} {instance.count_show} "
+            message += f"show\n {instance.count_shade} shade"
+            print(message)
+        else:
+            message = f"Stats: {instance.count_grow} grow, "
+            message += f"{instance.count_age} age, {instance.count_show} show"
+            print(message)
+
     @classmethod
-    def create_anonymous(cls):
-        name = "Unknown plant"
-        height = 0
-        age = 0
-        cls.count_age = 0
-        cls.count_show = 0
-        cls.count_grow = 0
-        return (cls(name, height, age))
+    def create_anonymous(cls) -> "Plant":
+        anonymous = cls("anonymous", 0, 0)
+        return (anonymous)
 
 
-class flower(plante):
-    def __init__(self, name, height, age, color):
+class flower(Plant):
+    def __init__(self, name: str, height: float, age: int, color: str) -> None:
         super().__init__(name, height, age)
         self.color = color
         self.count_age = 0
         self.count_show = 0
         self.count_grow = 0
 
-    def grow(self, height, age):
+    def grow(self, height: float, age: int) -> None:
         self.count_grow += 1
         self.height = height
         self.age = age
         print("[asking the rose to grow and bloom]")
 
-    def show(self):
+    def show(self) -> None:
         self.count_show += 1
         super().show()
         if self.count_grow < 1:
@@ -51,38 +62,38 @@ class flower(plante):
             print(f" Color: {self.color}\n Rose is blooming beautifully!")
 
 
-class tree(plante):
-    def __init__(self, name, height, age, trunk_diameter):
+class tree(Plant):
+    def __init__(self, name: str, height: float, age: int) -> None:
         super().__init__(name, height, age)
-        self.trunk_diameter = float(trunk_diameter)
+        self.trunk_diameter = 0
         self.count_grow = 0
         self.count_age = 0
         self.count_show = 0
         self.shade = 0
 
-    def produce_shade(self, height, trunk_diameter):
+    def produce_shade(self, height: float, trunk_diameter: float) -> None:
         self.shade += 1
         print("[asking the oak to produce shade]")
         message = f"Tree Oak now produces a shade of {float(self.height)}cm "
         message += f"long and {self.trunk_diameter}cm wide."
         print(message)
 
-    def show(self,):
+    def show(self) -> None:
         self.count_show += 1
         super().show()
         print(f" Trunk diameter: {self.trunk_diameter}cm")
 
 
-class seed(plante):
-    def __init__(self, name, height, age, color, seed):
+class seed(Plant):
+    def __init__(self, name: str, height: float, age: int, color: str) -> None:
         super().__init__(name, height, age)
         self.color = color
-        self.seed = seed
+        self.seed = 0
         self.count_age = 0
         self.count_show = 0
         self.count_grow = 0
 
-    def grow(self, height, age, seed):
+    def grow(self, height: float, age: int, seed: int) -> None:
         self.count_grow += 1
         self.count_age += 1
         self.age = age
@@ -90,56 +101,44 @@ class seed(plante):
         self.height = height
         print(f"[make {self.name} grow, age and bloom]")
 
-    def show(self):
+    def show(self) -> None:
         self.count_show += 1
         super().show()
         print(f"Seeds: {self.seed}")
         if self.count_grow < 1:
             print(f" Color: {self.color}\n {self.name} has not bloomed yet")
         else:
-            print(f" Color: {self.color}\n {self.name} is blooming beautifully!")
+            message = f" Color: {self.color}\n {self.name} is blooming"
+            print(message + " beautifully!")
 
 
-def stats(instance):
-    print(f"[statistics for {instance.name}]")
-    if instance == tree:
-        message = f"Stats: {instance.count_grow} grow, {instance.count_age}"
-        message += f"{instance.count_show} show\n {instance.count_shade} shade"
-        print(message)
-    else:
-        message = f"Stats: {instance.count_grow} grow, "
-        message += f"{instance.count_age} age, {instance.count_show} show"
-        print(message)
-
-
-def main(name_flower: str, name_tree: str, name_vegetable: str):
+def main(name_flower: str, name_tree: str, name_vegetable: str) -> None:
     print("=== Garden Plant Types ===")
     print("=== Check year-old")
-    plante.check_age(30)
-    plante.check_age(400)
+    Plant.check_age(30)
+    Plant.check_age(400)
     print("\n=== Flower")
     rose = flower(name_flower, 15, 10, "red")
     rose.show()
-    stats(rose)
     rose.grow(23, 10)
     rose.show()
-    stats(rose)
+    rose.stats(0)
     print("\n=== Tree")
-    oak = tree(name_tree, 200, 365, 5)
+    oak = tree(name_tree, 200, 365)
     oak.show()
-    stats(oak)
+    oak.stats(1)
     oak.produce_shade(50, 60)
-    stats(oak)
+    oak.stats(1)
     print("\n=== Seed")
-    sunflower = seed(name_vegetable, 80, 45, "yellow", 0)
+    sunflower = seed(name_vegetable, 80, 45, "yellow")
     sunflower.show()
     sunflower.grow(110, 65, 42)
     sunflower.show()
-    stats(sunflower)
+    sunflower.stats(0)
     print("\n=== Anonymous")
-    unknown = plante.create_anonymous()
+    unknown = Plant.create_anonymous()
     unknown.show()
-    stats(unknown)
+    unknown.stats(0)
 
 
 if __name__ == "__main__":

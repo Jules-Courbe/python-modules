@@ -1,43 +1,51 @@
 #!/usr/bin/env python3
 
-class plante:
+class Plant:
 
-    def __init__(self, name, height, age):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self.height = height
-        self.age = age
-        print(f"Created: {self.name}: {self.height:.1f}cm, {self.age} old")
+        self._height = height
+        self._age = age
 
-    def set_height(self, height):
-        self.height = round(height)
+    def get_age(self) -> int:
+        return self._age
+
+    def get_height(self) -> float:
+        return self._height
+
+    def set_height(self, height: float) -> None:
         if height < 0:
-            self.height = 0
-            print("{self.name}: Error, age can't be negative")
+            print(f"{self.name}: Error, age can't be negative")
             print("Age update rejected")
         else:
-            print(f"Height updated: {self.height}")
+            self._height = round(height)
+            print(f"Height updated: {self._height}")
 
-    def set_age(self, age):
-        self.age = age
-        if self.age < 0:
-            self.age = 0
+    def set_age(self, age: int) -> None:
+        if age < 0:
             print(f"{self.name}: Error, height can't be negative")
             print("Age update rejected")
         else:
-            print(f"Age updated: {self.age}")
+            self._age = age
+            print(f"Age updated: {self._age}")
 
-    def grow(self):
-        self.height += 0.8
-        self.age += 1
+    def show(self) -> None:
+        message = f"Created: {self.name}: {self._height:.1f}cm,"
+        print(message + f" {self._age} days old\n")
 
 
 def main(string: str) -> None:
-    print("=== Garden Plant Types ===")
-    Rose = plante(string, 15, 10)
+    print("=== Garden Security System ===")
+    Rose = Plant(string, 15, 10)
+    Rose.show()
     Rose.set_height(25)
     Rose.set_age(30)
-    print(Rose)
-    return None
+    print()
+    Rose.set_height(-5)
+    Rose.set_age(-4)
+    print()
+    message = f"Current state: Rose: {Rose.get_height()}cm, "
+    print(message + f"{Rose.get_age()} days old")
 
 
 if __name__ == "__main__":

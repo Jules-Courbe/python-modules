@@ -1,5 +1,3 @@
-#!/usr/bin/env  python3
-
 def input_temperature(temp_str: str) -> int:
     if int(temp_str) > 40:
         raise ValueError(f"{temp_str}°C is too hot for plants (max 40°C)")
