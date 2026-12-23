@@ -3,15 +3,15 @@
 import random
 
 
-def gen_player_achievements() -> set:
-    achievements_use = set()
+def gen_player_achievements() -> set[str]:
+    achievements_use: set[str] | list[str] = set()
     achievements = {
         'Crafting Genius', 'Strategist', 'World Savior', 'Speed Runner',
         'Survivor', 'Master Explorer', 'Treasure Hunter', 'Unstoppable',
         'First Steps', 'Collector Supreme', 'Untouchable', 'Sharp Mind',
         'Boss Slayer'
     }
-    achievements_use = random.sample(list(achievements), random.randint(4, 9))
+    achievements_use = random.sample([*achievements], random.randint(4, 9))
     return (set(achievements_use))
 
 
@@ -19,8 +19,8 @@ def common_achievement(new_set: set) -> None:
     print("Common achievements:", new_set)
 
 
-def main() -> None:    
-    print("=== Achievement Tracker System ===")    
+def main() -> None:
+    print("=== Achievement Tracker System ===")
     alice = gen_player_achievements()
     bob = gen_player_achievements()
     charlie = gen_player_achievements()

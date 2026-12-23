@@ -4,16 +4,16 @@ import sys
 
 
 def parser(dico: dict[str, int]) -> None:
-    for i in range(1, len(sys.argv)):
+    for arg in sys.argv[1:]:
         quant: str = ""
         item: str = ""
         quantity: int = 0
         position: int = 0
-        if ":" not in sys.argv[i]:
-            print(f"Error - invalid parameter '{sys.argv[i]}'")
+        if ":" not in arg:
+            print(f"Error - invalid parameter '{arg}'")
             continue
         else:
-            for lettre in sys.argv[i]:
+            for lettre in arg:
                 if position == 0 and lettre != ':':
                     item += lettre
                 if lettre == ":":
@@ -37,11 +37,17 @@ def show(dico: dict[str, int]) -> None:
     print("Item list:", end='')
     print(list(dico))
     print(f"Total quantity of the {len(dico)} items:", sum(dico.values()))
+    most: str = list(dico.keys())[0]
+    least: str = list(dico.keys())[0]
     for i in dico.keys():
         x = dico[i] / sum(dico.values()) * 100
         print(f"Item {i} represents {x:.1f}")
-    print("Item most abundant: potion with quantity", max(dico.values()))
-    print("Item least abundant: sword with quantity", min(dico.values()))
+        if dico[i] > dico[most]:
+            most = i
+        if dico[i] < dico[least]:
+            least = i
+    print(f"Item most abundant: {most} with quantity", dico[most])
+    print(f"Item least abundant: {least} with quantity", dico[least])
 
 
 def update_dico(dico: dict[str, int]) -> None:

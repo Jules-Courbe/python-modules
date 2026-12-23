@@ -13,8 +13,10 @@ def gen_event() -> typing.Generator[tuple, None, None]:
     yield both
 
 
-def consume_event(ten: list[tuple]) -> typing.Generator[tuple, None, None]:
-    new_ten: list = list(ten)
+def consume_event(
+    ten: list[tuple]
+) -> typing.Generator[list[tuple], None, None]:
+    new_ten: list[tuple] = ten[:]
     pos: int = 0
     print("Built list of 10 events:", ten)
     print(new_ten)
@@ -30,7 +32,7 @@ def main() -> None:
     ten: list[tuple] = []
     e = next(gen_event())
     for i in range(0, 1000):
-        print(f"{i}: ", e)
+        print(f"Event {i}: ", e)
         e = next(gen_event())
     for i in range(0, 10):
         e = next(gen_event())

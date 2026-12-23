@@ -41,8 +41,7 @@ def parser(pos: str) -> tuple[float, float, float] | None:
     if count != 3:
         print("Invalid syntax")
         return None
-    pos = tuple(position)
-    return (position)
+    return (position[0], position[1], position[2])
 
 
 def applicate_formula(pos: tuple) -> None:
@@ -57,7 +56,7 @@ def applicatate_multiple_coordinate(pos1: tuple, pos2: tuple) -> None:
           calcul(pos1[0], pos2[0], pos1[1], pos2[1], pos1[2], pos2[2]))
 
 
-def get_player_pos() -> int | tuple[str, None]:
+def get_player_pos() -> tuple[float, float, float]:
     while True:
         pos = input("Enter new coordinates as floats in format 'x,y,z':")
         res = parser(pos)

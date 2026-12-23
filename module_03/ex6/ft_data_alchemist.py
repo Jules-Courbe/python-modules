@@ -3,11 +3,12 @@
 import random
 
 
-def main():
-    score: dict = {str, int}
-    high: dict = {str, int}
-    dico: list = ["Alice", "bob", "Charlie", "dylan", "Emma", "jhon",
-                  "kevin", "Liam", "Gregory"]
+def main() -> None:
+    print("=== Game Data Alchemist ===")
+    score: dict[str, int] | set[type] = {str, int}
+    high: dict[str, int] | set[type] = {str, int}
+    dico: list[str] = ["Alice", "bob", "Charlie", "dylan", "Emma", "jhon",
+                       "kevin", "Liam", "Gregory"]
     print("Initial list of players:", dico)
     capital: list[str] = [name.capitalize() for name in dico]
     print("New list with all names capitalized:", capital)
